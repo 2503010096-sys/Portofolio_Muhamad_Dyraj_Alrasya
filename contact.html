@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Dyraj Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .dyraj_contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .dyraj_contact-info h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 1rem; }
+    .dyraj_contact-info p  { color: var(--dyraj_muted); font-size: 0.95rem; line-height: 1.75; max-width: 420px; }
+
+    .dyraj_contact-ways { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
+
+    .dyraj_contact-way {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--dyraj_surface);
+      border: 1px solid var(--dyraj_border);
+      border-radius: var(--dyraj_radius);
+      padding: 1rem 1.25rem;
+      transition: border-color var(--dyraj_trans);
+    }
+    .dyraj_contact-way:hover { border-color: var(--dyraj_accent); }
+
+    .dyraj_cw-icon {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      background: rgba(56,189,248,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .dyraj_cw-label { font-size: 0.75rem; color: var(--dyraj_muted); }
+    .dyraj_cw-value { font-size: 0.9rem; font-weight: 500; }
+
+    .dyraj_avail-card {
+      margin-top: 2rem;
+      background: rgba(34,197,94,0.07);
+      border: 1px solid rgba(34,197,94,0.2);
+      border-radius: var(--dyraj_radius);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .dyraj_avail-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: dyraj_pulse 2s infinite;
+      flex-shrink: 0;
+    }
+    .dyraj_avail-card p      { font-size: 0.85rem; color: var(--dyraj_muted); }
+    .dyraj_avail-card strong { color: #22c55e; }
+
+    /* Form */
+    .dyraj_form-wrap {
+      background: var(--dyraj_surface);
+      border: 1px solid var(--dyraj_border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    .dyraj_form-wrap h2 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+
+    .dyraj_form-subtitle {
+      font-size: 0.82rem;
+      color: var(--dyraj_muted);
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dyraj_gmail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(234,67,53,0.1);
+      border: 1px solid rgba(234,67,53,0.25);
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #ea4335;
+    }
+
+    .dyraj_field { margin-bottom: 1.25rem; }
+    .dyraj_field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--dyraj_text);
+      margin-bottom: 0.4rem;
+    }
+    .dyraj_field input,
+    .dyraj_field select,
+    .dyraj_field textarea {
+      width: 100%;
+      background: var(--dyraj_bg);
+      border: 1px solid var(--dyraj_border);
+      border-radius: var(--dyraj_radius);
+      padding: 0.7rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      color: var(--dyraj_text);
+      transition: border-color var(--dyraj_trans);
+      outline: none;
+    }
+    .dyraj_field input:focus,
+    .dyraj_field select:focus,
+    .dyraj_field textarea:focus { border-color: var(--dyraj_accent); }
+
+    .dyraj_field textarea { resize: vertical; min-height: 130px; }
+    .dyraj_field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .dyraj_char-count {
+      font-size: 0.72rem;
+      color: var(--dyraj_muted);
+      text-align: right;
+      margin-top: 0.3rem;
+    }
+
+    .dyraj_error-msg {
+      font-size: 0.75rem;
+      color: #f87171;
+      margin-top: 0.3rem;
+      display: none;
+    }
+    .dyraj_field.error input,
+    .dyraj_field.error textarea,
+    .dyraj_field.error select { border-color: #f87171; }
+    .dyraj_field.error .dyraj_error-msg { display: block; }
+
+    /* Submit button — Gmail merah */
+    .dyraj_btn-gmail {
+      width: 100%;
+      padding: 0.85rem;
+      font-size: 0.95rem;
+      justify-content: center;
+      margin-top: 0.25rem;
+      background: #ea4335;
+      color: #fff;
+      border: none;
+      border-radius: var(--dyraj_radius);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--dyraj_trans);
+    }
+    .dyraj_btn-gmail:hover    { background: #c5392c; }
+    .dyraj_btn-gmail:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Catatan kecil di bawah tombol */
+    .dyraj_send-note {
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--dyraj_muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Toast */
+    .dyraj_toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--dyraj_surface);
+      border: 1px solid #ea4335;
+      border-radius: var(--dyraj_radius);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 999;
+      max-width: 320px;
+    }
+    .dyraj_toast.show { transform: translateY(0); opacity: 1; }
+    .dyraj_toast-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .dyraj_toast-text { font-size: 0.82rem; line-height: 1.4; }
+    .dyraj_toast-text strong { display: block; color: var(--dyraj_white); margin-bottom: 0.1rem; }
+
+    @media (max-width: 768px) {
+      .dyraj_contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .dyraj_field-row       { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="dyraj_page">
+  <section>
+    <div class="dyraj_container">
+      <p class="dyraj_section-label" style="margin-bottom:3rem;">Kontak</p>
+
+      <div class="dyraj_contact-layout">
+
+        <!-- Info kiri -->
+        <div class="dyraj_contact-info">
+          <h1>Yuk, ngobrol!</h1>
+          <p>Punya pertanyaan, ide kolaborasi, atau sekadar ingin berkenalan? Isi form dan pesan akan langsung terbuka di <strong>Gmail</strong> — tinggal klik Kirim.</p>
+
+          <div class="dyraj_contact-ways">
+            <div class="dyraj_contact-way">
+              <div class="dyraj_cw-icon">📧</div>
+              <div>
+                <p class="dyraj_cw-label">Email</p>
+               <p class="dyraj_cw-value">2503010096@unper.ac.id</p>
+               </div>
+            </div>
+            <div class="dyraj_contact-way">
+              <div class="dyraj_cw-icon">📍</div>
+              <div>
+                <p class="dyraj_cw-label">Lokasi</p>
+                <p class="dyraj_cw-value">Tasikmalaya, Jawa Barat</p>
+              </div>
+            </div>
+            <div class="dyraj_contact-way">
+              <div class="dyraj_cw-icon">🏫</div>
+              <div>
+                <p class="dyraj_cw-label">Institusi</p>
+                <p class="dyraj_cw-value">Universitas Perjuangan Tasikmalaya</p>
+                </div>              </div>
+             <div class="dyraj_contact-way">
+              <div class="dyraj_cw-icon">💼</div>
+              <div>
+                <p class="dyraj_cw-label">Github</p>
+               <p class="dyraj_cw-value">github.com/2503010096-sys</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dyraj_avail-card">
+            <div class="dyraj_avail-dot"></div>
+            <p><strong>Tersedia</strong> untuk kolaborasi project dan diskusi.</p>
+          </div>
+        </div>
+
+        <!-- Form kanan -->
+        <div class="dyraj_form-wrap">
+          <h2>Kirim Pesan</h2>
+          <p class="dyraj_form-subtitle">
+            Pesan dikirim via
+            <span class="dyraj_gmail-badge">
+              <!-- Gmail G icon -->
+              <svg width="11" height="11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M44 24.5c0-1.3-.1-2.6-.3-3.8H24v7.2h11.3c-.5 2.6-2 4.8-4.2 6.3v5.2h6.8C41.5 36 44 30.7 44 24.5z" fill="#ea4335"/>
+                <path d="M24 45c5.7 0 10.5-1.9 14-5.1l-6.8-5.2c-1.9 1.3-4.3 2-7.2 2-5.5 0-10.2-3.7-11.9-8.8H5.1v5.4C8.6 40.9 15.8 45 24 45z" fill="#34a853"/>
+                <path d="M12.1 27.9c-.4-1.3-.7-2.6-.7-4s.2-2.7.7-4v-5.4H5.1C3.8 17.1 3 20.4 3 24s.8 6.9 2.1 9.4l7-5.5z" fill="#fbbc04"/>
+                <path d="M24 11.2c3.1 0 5.9 1.1 8.1 3.1l6-6C34.5 4.9 29.7 3 24 3 15.8 3 8.6 7.1 5.1 13.6l7 5.4c1.7-5.1 6.4-7.8 11.9-7.8z" fill="#ea4335"/>
+              </svg>
+              Gmail
+            </span>
+          </p>
+
+          <form id="dyraj_contactForm" novalidate>
+            <div class="dyraj_field-row">
+              <div class="dyraj_field" id="dyraj_field_name">
+                <label for="dyraj_name">Nama *</label>
+                <input type="text" id="dyraj_name" name="name" placeholder="Nama kamu" />
+                <p class="dyraj_error-msg">Nama wajib diisi.</p>
+              </div>
+              <div class="dyraj_field" id="dyraj_field_email">
+                <label for="dyraj_email">Email kamu *</label>
+                <input type="email" id="dyraj_email" name="email" placeholder="email@contoh.com" />
+                <p class="dyraj_error-msg">Email tidak valid.</p>
+              </div>
+            </div>
+
+            <div class="dyraj_field" id="dyraj_field_subject">
+              <label for="dyraj_subject">Topik *</label>
+              <select id="dyraj_subject" name="subject">
+                <option value="">— Pilih topik —</option>
+                <option>Kolaborasi Project</option>
+                <option>Diskusi Teknologi</option>
+                <option>Pertanyaan</option>
+                <option>Lainnya</option>
+              </select>
+              <p class="dyraj_error-msg">Pilih topik terlebih dahulu.</p>
+            </div>
+
+            <div class="dyraj_field" id="dyraj_field_msg">
+              <label for="dyraj_message">Pesan *</label>
+              <textarea id="dyraj_message" name="message" placeholder="Tulis pesanmu di sini..." maxlength="500"></textarea>
+              <p class="dyraj_char-count"><span id="dyraj_charNum">0</span>/500</p>
+              <p class="dyraj_error-msg">Pesan wajib diisi (min. 10 karakter).</p>
+            </div>
+
+            <button type="submit" class="dyraj_btn-gmail" id="dyraj_submitBtn">
+              <!-- Gmail icon -->
+              <svg width="18" height="18" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 40h6V23.5L4 18v19c0 1.66 1.34 3 2 3z" fill="#ffffff" opacity=".8"/>
+                <path d="M36 40h6c1.66 0 2-1.34 2-3V18l-8 5.5V40z" fill="#ffffff" opacity=".8"/>
+                <path d="M36 10H12L4 18l20 13.5L44 18l-8-8z" fill="#ffffff" opacity=".9"/>
+                <path d="M6 18l-2-2V13c0-1.66 1.34-3 3-3h2l15 10 15-10h2c1.66 0 3 1.34 3 3v3l-2 2-18 12L6 18z" fill="#ffffff"/>
+              </svg>
+              Kirim via Gmail
+            </button>
+
+            <p class="dyraj_send-note">
+              Tombol di atas akan membuka Gmail di browser kamu.<br>Pesan sudah terisi otomatis — tinggal klik <strong>Kirim</strong> di Gmail.
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Toast -->
+<div class="dyraj_toast" id="dyraj_toast">
+  <span class="dyraj_toast-icon">📬</span>
+  <div class="dyraj_toast-text">
+    <strong>Gmail terbuka!</strong>
+    <span>Pesan sudah siap — tinggal klik Kirim di Gmail.</span>
+  </div>
+</div>
+
+<script src="components.js"></script>
+<script>
+  // ======= GMAIL =======
+const DYRAJ_GMAIL = '2503010096@unper.ac.id';
+  // ========================================
+
+  // Char counter
+  const dyraj_msgEl  = document.getElementById('dyraj_message');
+  const dyraj_charEl = document.getElementById('dyraj_charNum');
+  dyraj_msgEl.addEventListener('input', () => {
+    dyraj_charEl.textContent = dyraj_msgEl.value.length;
+  });
+
+  // Error helper
+  function dyraj_setError(fieldId, show) {
+    const f = document.getElementById('dyraj_field_' + fieldId);
+    if (show) f.classList.add('error');
+    else      f.classList.remove('error');
+  }
+
+  // Submit
+  document.getElementById('dyraj_contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name    = document.getElementById('dyraj_name').value.trim();
+    const email   = document.getElementById('dyraj_email').value.trim();
+    const subject = document.getElementById('dyraj_subject').value;
+    const message = dyraj_msgEl.value.trim();
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // Validasi
+    let valid = true;
+    dyraj_setError('name',    !name);               if (!name)                  valid = false;
+    dyraj_setError('email',   !emailRe.test(email)); if (!emailRe.test(email))  valid = false;
+    dyraj_setError('subject', !subject);             if (!subject)               valid = false;
+    dyraj_setError('msg',     message.length < 10);  if (message.length < 10)   valid = false;
+    if (!valid) return;
+
+    // Susun isi email
+    const gmailSubject = encodeURIComponent('[Portfolio] ' + subject + ' — dari ' + name);
+    const gmailBody    = encodeURIComponent(
+      'Halo Dyraj,\n\n' +
+      'Saya menghubungimu melalui website portfolio kamu.\n\n' +
+      '---\n' +
+      'Nama  : ' + name    + '\n' +
+      'Email : ' + email   + '\n' +
+      'Topik : ' + subject + '\n\n' +
+      'Pesan :\n' + message + '\n' +
+      '---'
+    );
+
+    // Buka Gmail compose di tab baru
+    const gmailURL = 'https://mail.google.com/mail/?view=cm&fs=1&to=' +
+                     encodeURIComponent(DYRAJ_GMAIL) +
+                     '&su=' + gmailSubject +
+                     '&body=' + gmailBody;
+
+    window.open(gmailURL, '_blank');
+
+    // Reset form
+    this.reset();
+    dyraj_charEl.textContent = '0';
+
+    // Toast
+    const toast = document.getElementById('dyraj_toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 5000);
+  });
+</script>
+</body>
+</html>

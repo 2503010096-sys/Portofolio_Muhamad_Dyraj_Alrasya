@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Dyraj Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .dyraj_404 {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .dyraj_404-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(6rem, 20vw, 12rem);
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--dyraj_accent), var(--dyraj_accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .dyraj_404 h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .dyraj_404 p  { color: var(--dyraj_muted); font-size: 0.95rem; margin-bottom: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="dyraj_page">
+    <div class="dyraj_404">
+      <div>
+        <div class="dyraj_404-num">404</div>
+        <h2>Halaman tidak ditemukan</h2>
+        <p>Sepertinya halaman yang kamu cari tidak ada di sini.</p>
+        <a href="index.html" class="dyraj_btn dyraj_btn-primary">← Kembali ke Home</a>
+      </div>
+    </div>
+  </div>
+  <script src="components.js"></script>
+</body>
+</html>

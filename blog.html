@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Dyraj Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .dyraj_blog-hero { padding: 5rem 0 3rem; }
+
+    .dyraj_blog-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .dyraj_blog-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .dyraj_blog-card {
+      background: var(--dyraj_surface);
+      border: 1px solid var(--dyraj_border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: start;
+      transition: border-color var(--dyraj_trans);
+    }
+
+    .dyraj_blog-card:hover { border-color: var(--dyraj_accent); }
+
+    .dyraj_blog-category {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--dyraj_accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .dyraj_blog-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .dyraj_blog-card h3 a { color: var(--dyraj_white); transition: color var(--dyraj_trans); }
+    .dyraj_blog-card h3 a:hover { color: var(--dyraj_accent); }
+
+    .dyraj_blog-card p { font-size: 0.875rem; color: var(--dyraj_muted); line-height: 1.65; }
+
+    .dyraj_blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--dyraj_muted);
+    }
+
+    .dyraj_blog-emoji {
+      font-size: 3rem;
+      text-align: center;
+      flex-shrink: 0;
+      width: 70px;
+    }
+
+    /* Sidebar */
+    .dyraj_blog-sidebar { position: sticky; top: 80px; }
+
+    .dyraj_sidebar-section {
+      background: var(--dyraj_surface);
+      border: 1px solid var(--dyraj_border);
+      border-radius: var(--dyraj_radius);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .dyraj_sidebar-section h4 {
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      color: var(--dyraj_accent);
+    }
+
+    .dyraj_sidebar-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .dyraj_sidebar-tag {
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--dyraj_border);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: var(--dyraj_muted);
+      cursor: pointer;
+      transition: var(--dyraj_trans);
+    }
+
+    .dyraj_sidebar-tag:hover {
+      border-color: var(--dyraj_accent);
+      color: var(--dyraj_accent);
+    }
+
+    .dyraj_recent-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .dyraj_recent-list li a {
+      font-size: 0.82rem;
+      color: var(--dyraj_muted);
+      line-height: 1.4;
+      transition: color var(--dyraj_trans);
+    }
+
+    .dyraj_recent-list li a:hover { color: var(--dyraj_accent); }
+
+    @media (max-width: 768px) {
+      .dyraj_blog-layout { grid-template-columns: 1fr; }
+      .dyraj_blog-sidebar { position: static; }
+      .dyraj_blog-card { grid-template-columns: 1fr; }
+      .dyraj_blog-emoji { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dyraj_page">
+    <section class="dyraj_blog-hero">
+      <div class="dyraj_container">
+        <p class="dyraj_section-label">Tulisan</p>
+        <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);">Blog &amp; Catatan</h1>
+        <div class="dyraj_divider"></div>
+        <p class="dyraj_section-desc">Catatan belajar, refleksi, dan tulisan tentang hal-hal yang menarik perhatian saya.</p>
+      </div>
+    </section>
+
+    <section style="padding-top:0;">
+      <div class="dyraj_container">
+        <div class="dyraj_blog-layout">
+          <!-- Articles -->
+          <main class="dyraj_blog-grid">
+
+            <article class="dyraj_blog-card">
+              <div>
+                <p class="dyraj_blog-category">SELF-LEARNING</p>
+                <h3><a href="https://www.w3schools.com" target="_blank" rel="noopener noreferrer">Web untuk Mempelajari & Menguasai Bahasa Program</a></h3>
+                <p>Web ini adalah salah satu selain dari praktikum kuliah saya sebagai tempat untuk mengenal dan menguasai bahasa program saya.</p>
+                <div class="dyraj_blog-meta">
+                  <span>📅 Oktober 2025</span>
+                  <span class="dyraj_tag">C++</span>
+                  <span class="dyraj_tag">HTML</span>
+                  <span class="dyraj_tag">CSS</span>
+                  <span class="dyraj_tag">JS</span>
+                </div>
+              </div>
+              <div class="dyraj_blog-emoji">🖥️</div>
+            </article>
+
+            <article class="dyraj_blog-card">
+              <div>
+                <p class="dyraj_blog-category">Basis Data</p>
+                <h3><a href="https://www.youtube.com/watch?v=Cz3WcZLRaWc&t=" target="_blank" rel="noopener noreferrer">Dasar MySQL & Relasi Antar-Tabel</a></h3>
+                <p>Catatan singkat merangkum dasar basis data relasional, aturan constraint dan tipe data, serta cara menghubungkan tabel lewat JOIN dari video MySQL - The Basics oleh Fireship.</p>
+                <div class="dyraj_blog-meta">
+                  <span>📅 November 2026</span>
+                  <span class="dyraj_tag">MySQL</span>
+                  <span class="dyraj_tag">SQL</span>
+                </div>
+              </div>
+              <div class="dyraj_blog-emoji">🗄️</div>
+            </article>
+
+            <article class="dyraj_blog-card">
+              <div>
+                <p class="dyraj_blog-category">AI</p>
+                <h3><a href="Rangkuman_Metode_Pencarian.pdf" target="_blank" rel="noopener noreferrer">Metode Pencarian AI</a></h3>
+                <p>Saya merangkum materi dosen saya untuk persiapan UTS dan menjadikannya sebagai file bacaan saya yang saya buat.</p>
+                <div class="dyraj_blog-meta">
+                  <span>📅 November 2026</span>
+                  <span class="dyraj_tag">AI</span>
+                </div>
+              </div>
+              <div class="dyraj_blog-emoji">🤖</div>
+            </article>
+
+            <article class="dyraj_blog-card">
+              <div>
+                <p class="dyraj_blog-category">Github</p>
+                <h3><a href="https://github.com/2503010096-sys" target="_blank" rel="noopener noreferrer">Arsip Praktikum: Dokumentasi Kode C++, Basis Data, hingga Web</a></h3>
+                <p>Kumpulan catatan dan hasil latihan praktikum dari semester awal hingga sekarang — mulai dari logika algoritma di C++, perancangan query SQL, hingga membangun web statis.</p>
+                <div class="dyraj_blog-meta">
+                  <span>📅 November 2026</span>
+                  <span class="dyraj_tag">Praktikum</span>
+                  <span class="dyraj_tag">Github</span>
+                </div>
+              </div>
+              <div class="dyraj_blog-emoji">📝</div>
+            </article>
+
+            <article class="dyraj_blog-card">
+              <div>
+                <p class="dyraj_blog-category">Tips Belajar</p>
+                <h3><a href="5 Tips Ngoding dari Nol.pdf" target="_blank" rel="noopener noreferrer">5 Tips Ngoding dari Nol</a></h3>
+                <p>Catatan singkat berisi lima langkah praktis bagi pemula agar tidak kewalahan saat belajar ngoding: konsisten berlatih tiap hari, tidak takut dengan error, dan mengubah materi kuliah menjadi project pribadi.</p>
+                <div class="dyraj_blog-meta">
+                  <span>📅 Oktober 2025</span>
+                  <span class="dyraj_tag">Tips</span>
+                </div>
+              </div>
+              <div class="dyraj_blog-emoji">💡</div>
+            </article>
+
+          </main>
+
+          <!-- Sidebar -->
+          <aside class="dyraj_blog-sidebar">
+            <div class="dyraj_sidebar-section">
+              <h4>Topik</h4>
+              <div class="dyraj_sidebar-tags">
+                <span class="dyraj_sidebar-tag">Self-Learning</span>
+                <span class="dyraj_sidebar-tag">Basis Data</span>
+                <span class="dyraj_sidebar-tag">AI</span>
+                <span class="dyraj_sidebar-tag">Github</span>
+                <span class="dyraj_sidebar-tag">Tips</span>
+              </div>
+            </div>
+
+            <div class="dyraj_sidebar-section">
+              <h4>Artikel Terbaru</h4>
+              <ul class="dyraj_recent-list">
+                <li><a href="https://www.w3schools.com" target="_blank" rel="noopener noreferrer">Belajar Coding dari Nol</a></li>
+                <li><a href="https://www.youtube.com/watch?v=Cz3WcZLRaWc&t=" target="_blank" rel="noopener noreferrer">Dasar MySQL</a></li>
+                <li><a href="Rangkuman_Metode_Pencarian.pdf" target="_blank" rel="noopener noreferrer">Metode Pencarian AI</a></li>
+                <li><a href="https://github.com/2503010096-sys" target="_blank" rel="noopener noreferrer">Arsip Praktikum</a></li>
+                <li><a href="5 Tips Ngoding dari Nol.pdf" target="_blank" rel="noopener noreferrer">5 Tips Coding Pemula</a></li>
+              </ul>
+            </div>
+
+            <div class="dyraj_sidebar-section">
+              <h4>Tentang Blog Ini</h4>
+              <p style="font-size:0.82rem;color:var(--dyraj_muted);line-height:1.6;">Blog ini adalah catatan pribadi saya tentang hal-hal yang saya pelajari — ditulis supaya bisa saya baca lagi suatu hari nanti, dan semoga juga berguna bagi orang lain.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="components.js"></script>
+</body>
+</html>

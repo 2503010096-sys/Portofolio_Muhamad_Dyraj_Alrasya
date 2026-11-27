@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills — Dyraj Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .dyraj_skills-hero { padding: 5rem 0 3rem; }
+    .dyraj_skills-hero h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+
+    /* Category tabs */
+    .dyraj_tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Skills grid */
+    .dyraj_skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .dyraj_skill-card {
+      background: var(--dyraj_surface);
+      border: 1px solid var(--dyraj_border);
+      border-radius: var(--dyraj_radius);
+      padding: 1.5rem;
+      transition: border-color var(--dyraj_trans);
+    }
+
+    .dyraj_skill-card:hover { border-color: var(--dyraj_accent); }
+
+    .dyraj_skill-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .dyraj_skill-icon {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      background: rgba(56,189,248,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .dyraj_skill-header h3 { font-size: 0.95rem; margin-bottom: 0.1rem; }
+    .dyraj_skill-header p { font-size: 0.75rem; color: var(--dyraj_muted); }
+
+    .dyraj_skill-bar-wrap {
+      background: var(--dyraj_bg);
+      border-radius: 999px;
+      height: 5px;
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+    }
+
+    .dyraj_skill-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--dyraj_accent), var(--dyraj_accent2));
+      transition: width 1s ease;
+    }
+
+    .dyraj_skill-pct {
+      font-size: 0.75rem;
+      color: var(--dyraj_muted);
+      text-align: right;
+    }
+
+    /* Tools section */
+    .dyraj_tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .dyraj_tool-pill {
+      padding: 0.5rem 1rem;
+      background: var(--dyraj_surface);
+      border: 1px solid var(--dyraj_border);
+      border-radius: var(--dyraj_radius);
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--dyraj_trans);
+    }
+
+    .dyraj_tool-pill:hover {
+      border-color: var(--dyraj_accent);
+      color: var(--dyraj_accent);
+    }
+
+    /* Learning section */
+    .dyraj_learning-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .dyraj_learning-item {
+      background: var(--dyraj_surface);
+      border: 1px solid var(--dyraj_border);
+      border-radius: var(--dyraj_radius);
+      padding: 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .dyraj_learning-emoji { font-size: 1.5rem; }
+    .dyraj_learning-item h4 { font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .dyraj_learning-item p { font-size: 0.82rem; color: var(--dyraj_muted); }
+
+    @media (max-width: 768px) {
+      .dyraj_learning-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dyraj_page">
+    <section class="dyraj_skills-hero">
+      <div class="dyraj_container">
+        <p class="dyraj_section-label">Kemampuan</p>
+        <h1>Skills &amp; Teknologi</h1>
+        <div class="dyraj_divider"></div>
+        <p class="dyraj_section-desc">Kumpulan teknologi dan kemampuan yang saya pelajari selama perkuliahan dan eksplorasi mandiri.</p>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section style="padding-top: 0;">
+      <div class="dyraj_container">
+        <div class="dyraj_tabs">
+          <button class="dyraj_tab dyraj_tab-active" data-filter="all">Semua</button>
+          <button class="dyraj_tab" data-filter="frontend">Frontend</button>
+          <button class="dyraj_tab" data-filter="database">Database</button>
+          <button class="dyraj_tab" data-filter="cs">CS / Teori</button>
+        </div>
+
+        <div class="dyraj_skills-grid" id="dyraj_skillsGrid">
+          <!-- JS will render these -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section>
+      <div class="dyraj_container">
+        <div class="dyraj_section-head">
+          <p class="dyraj_section-label">Tools</p>
+          <h2 class="dyraj_section-title">Yang Saya Gunakan</h2>
+          <div class="dyraj_divider"></div>
+        </div>
+        <div class="dyraj_tools-grid">
+          <span class="dyraj_tool-pill">🖥️ VS Code</span>
+          <span class="dyraj_tool-pill">🌿 Git</span>
+          <span class="dyraj_tool-pill">🐬 MySQL Workbench</span>
+          <span class="dyraj_tool-pill">🌐 Google Chrome DevTools</span>
+          <span class="dyraj_tool-pill">📄 Google Docs</span>
+          <span class="dyraj_tool-pill">🎞️ Microsoft PowerPoint</span>
+          <span class="dyraj_tool-pill">📊 Microsoft Excel</span>
+          <span class="dyraj_tool-pill">🎨 Figma (Pemula)</span>
+          <span class="dyraj_tool-pill">🐧 Linux (Ubuntu)</span>
+          <span class="dyraj_tool-pill">📦 XAMPP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURRENTLY LEARNING -->
+    <section style="background: var(--dyraj_surface); border-top: 1px solid var(--dyraj_border); border-bottom: 1px solid var(--dyraj_border);">
+      <div class="dyraj_container">
+        <div class="dyraj_section-head">
+          <p class="dyraj_section-label">Dalam Proses</p>
+          <h2 class="dyraj_section-title">Sedang Dipelajari</h2>
+          <div class="dyraj_divider"></div>
+        </div>
+        <div class="dyraj_learning-row">
+          <div class="dyraj_learning-item">
+            <span class="dyraj_learning-emoji">⚛️</span>
+            <div>
+              <h4>React.js</h4>
+              <p>Mempelajari cara membangun antarmuka dinamis dengan komponen reusable.</p>
+            </div>
+          </div>
+          <div class="dyraj_learning-item">
+            <span class="dyraj_learning-emoji">🐍</span>
+            <div>
+              <h4>Python</h4>
+              <p>Dasar-dasar Python untuk scripting dan eksplorasi data science sederhana.</p>
+            </div>
+          </div>
+          <div class="dyraj_learning-item">
+            <span class="dyraj_learning-emoji">📱</span>
+            <div>
+              <h4>Responsive Design Lanjutan</h4>
+              <p>CSS Grid, Flexbox, dan pola layout adaptif yang lebih kompleks.</p>
+            </div>
+          </div>
+          <div class="dyraj_learning-item">
+            <span class="dyraj_learning-emoji">🔗</span>
+            <div>
+              <h4>RESTful API</h4>
+              <p>Konsep API dan cara mengintegrasikan backend dengan frontend web.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="components.js"></script>
+  <script>
+    const dyraj_skills = [
+      { name: 'HTML5', level: 70, cat: 'frontend', icon: '🌐', desc: 'Struktur semantik web' },
+      { name: 'CSS3', level: 60, cat: 'frontend', icon: '🎨', desc: 'Styling & layout responsif' },
+      { name: 'JavaScript', level: 50, cat: 'frontend', icon: '⚡', desc: 'Interaktivitas & DOM' },
+      { name: 'Responsive Design', level: 50, cat: 'frontend', icon: '📱', desc: 'Media query & mobile first' },
+      { name: 'MySQL', level: 70, cat: 'database', icon: '🗄️', desc: 'Query & manajemen data' },
+      { name: 'SQL', level: 72, cat: 'database', icon: '📋', desc: 'DDL, DML, DQL' },
+      { name: 'ERD Design', level: 65, cat: 'database', icon: '🔗', desc: 'Desain relasi entitas' },
+      { name: 'Algoritma', level: 65, cat: 'cs', icon: '🧮', desc: 'Logika & kompleksitas' },
+      { name: 'Metode Pencarian AI', level: 60, cat: 'cs', icon: '🤖', desc: 'BFS, DFS, Heuristik' },
+      { name: 'Sistem Operasi', level: 65, cat: 'cs', icon: '🐧', desc: 'Proses, memori, penjadwalan' },
+      { name: 'Matematika Diskrit', level: 60, cat: 'cs', icon: '📐', desc: 'Himpunan, relasi, logika' },
+    ];
+
+    function dyraj_renderSkills(filter) {
+      const grid = document.getElementById('dyraj_skillsGrid');
+      const filtered = filter === 'all' ? dyraj_skills : dyraj_skills.filter(s => s.cat === filter);
+      grid.innerHTML = filtered.map(s => `
+        <div class="dyraj_skill-card">
+          <div class="dyraj_skill-header">
+            <div class="dyraj_skill-icon">${s.icon}</div>
+            <div>
+              <h3>${s.name}</h3>
+              <p>${s.desc}</p>
+            </div>
+          </div>
+          <div class="dyraj_skill-bar-wrap">
+            <div class="dyraj_skill-bar" style="width:${s.level}%"></div>
+          </div>
+          <p class="dyraj_skill-pct">${s.level}%</p>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      dyraj_renderSkills('all');
+
+      document.querySelectorAll('.dyraj_tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.dyraj_tab').forEach(b => b.classList.remove('dyraj_tab-active'));
+          btn.classList.add('dyraj_tab-active');
+          dyraj_renderSkills(btn.dataset.filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

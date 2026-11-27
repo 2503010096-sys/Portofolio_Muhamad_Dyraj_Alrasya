@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dyraj — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== HOME PAGE ===== */
+    .dyraj_hero {
+      min-height: calc(100vh - 60px);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle grid background */
+    .dyraj_hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56,189,248,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .dyraj_hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--dyraj_max);
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .dyraj_hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--dyraj_border);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--dyraj_muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .dyraj_hero-status-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: dyraj_pulse 2s infinite;
+    }
+
+    @keyframes dyraj_pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .dyraj_hero-name {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .dyraj_hero-name .dyraj_hi { font-size: 1rem; font-weight: 400; color: var(--dyraj_muted); display: block; margin-bottom: 0.5rem; }
+    .dyraj_hero-role { color: var(--dyraj_accent); }
+
+    .dyraj_hero-desc {
+      color: var(--dyraj_muted);
+      font-size: 1rem;
+      max-width: 420px;
+      margin: 1.25rem 0 2rem;
+      line-height: 1.7;
+    }
+
+    .dyraj_hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    /* Right: avatar card */
+    .dyraj_hero-card {
+      background: var(--dyraj_surface);
+      border: 1px solid var(--dyraj_border);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+    }
+
+    .dyraj_avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+.dyraj_avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  
+}
+    }
+
+    .dyraj_hero-card h3 { font-size: 1.1rem; margin-bottom: 0.1rem; }
+    .dyraj_hero-card p { font-size: 0.85rem; color: var(--dyraj_muted); }
+
+    .dyraj_stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .dyraj_stat { text-align: center; }
+    .dyraj_stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dyraj_accent);
+      display: block;
+    }
+    .dyraj_stat-lbl { font-size: 0.72rem; color: var(--dyraj_muted); }
+
+    /* Scroll indicator */
+    .dyraj_scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--dyraj_muted);
+      font-size: 0.75rem;
+    }
+
+    .dyraj_scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--dyraj_accent), transparent);
+      animation: dyraj_scrollDrop 1.5s ease infinite;
+    }
+
+    @keyframes dyraj_scrollDrop {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* === HIGHLIGHTS === */
+    .dyraj_highlights { background: var(--dyraj_surface); border-top: 1px solid var(--dyraj_border); border-bottom: 1px solid var(--dyraj_border); }
+
+    .dyraj_hl-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .dyraj_hl-item {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--dyraj_border);
+    }
+
+    .dyraj_hl-item:last-child { border-right: none; }
+
+    .dyraj_hl-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .dyraj_hl-item h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+    .dyraj_hl-item p { font-size: 0.85rem; color: var(--dyraj_muted); }
+
+    /* === FEATURED PROJECTS === */
+    .dyraj_feat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .dyraj_feat-card {
+      background: var(--dyraj_surface);
+      border: 1px solid var(--dyraj_border);
+      border-radius: var(--dyraj_radius);
+      padding: 1.75rem;
+      transition: border-color var(--dyraj_trans);
+    }
+
+    .dyraj_feat-card:hover { border-color: var(--dyraj_accent); }
+
+    .dyraj_feat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--dyraj_accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .dyraj_feat-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .dyraj_feat-card p { font-size: 0.875rem; color: var(--dyraj_muted); margin-bottom: 1.25rem; }
+
+    .dyraj_feat-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+
+    /* === CTA STRIP === */
+    .dyraj_cta-strip {
+      background: linear-gradient(135deg, rgba(56,189,248,0.08), rgba(129,140,248,0.08));
+      border: 1px solid var(--dyraj_border);
+      border-radius: 12px;
+      padding: 3rem;
+      text-align: center;
+      margin-top: 4rem;
+    }
+
+    .dyraj_cta-strip h2 { font-size: 1.75rem; margin-bottom: 0.75rem; }
+    .dyraj_cta-strip p { color: var(--dyraj_muted); font-size: 0.95rem; margin-bottom: 1.75rem; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .dyraj_hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .dyraj_hero-card { display: none; }
+      .dyraj_hl-grid { grid-template-columns: repeat(2, 1fr); }
+      .dyraj_hl-item { border-right: none; border-bottom: 1px solid var(--dyraj_border); }
+      .dyraj_feat-grid { grid-template-columns: 1fr; }
+      .dyraj_scroll-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dyraj_page">
+
+    <!-- HERO -->
+    <section class="dyraj_hero">
+      <div class="dyraj_hero-inner">
+        <div>
+          <div class="dyraj_hero-status">
+            <span class="dyraj_hero-status-dot"></span>
+            Tersedia untuk kolaborasi
+          </div>
+          <h1 class="dyraj_hero-name">
+            <span class="dyraj_hi">Halo, saya</span>
+            Muhamad Dyraj<br><span class="dyraj_hero-role">Alrasya</span>
+          </h1>
+          <p class="dyraj_hero-desc">
+            Mahasiswa Teknik Informatika yang antusias membangun solusi digital — dari antarmuka web hingga sistem informasi.
+          </p>
+          <div class="dyraj_hero-actions">
+            <a href="projects.html" class="dyraj_btn dyraj_btn-primary">Lihat Projects</a>
+            <a href="contact.html" class="dyraj_btn dyraj_btn-outline">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <div class="dyraj_hero-card">
+          <div class="dyraj_avatar"><img src="foto_profil.jpeg"></div>
+          <div>
+            <h3>Muhamad Dyraj Alrasya</h3>
+            <p>NIM: 2503010096</p>
+            <p>Teknik Informatika — Universitas Perjuangan</p>
+          </div>
+          <div class="dyraj_stat-row">
+            <div class="dyraj_stat">
+              <span class="dyraj_stat-num">5+</span>
+              <span class="dyraj_stat-lbl">Projects</span>
+            </div>
+            <div class="dyraj_stat">
+              <span class="dyraj_stat-num">3+</span>
+              <span class="dyraj_stat-lbl">Teknologi</span>
+            </div>
+            <div class="dyraj_stat">
+              <span class="dyraj_stat-num">2025</span>
+              <span class="dyraj_stat-lbl">Angkatan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dyraj_scroll-hint">
+        <div class="dyraj_scroll-line"></div>
+        scroll
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section class="dyraj_highlights" style="padding: 0;">
+      <div class="dyraj_container">
+        <div class="dyraj_hl-grid">
+          <div class="dyraj_hl-item">
+            <div class="dyraj_hl-icon">💻</div>
+            <h3>Web Development</h3>
+            <p>Membangun antarmuka yang responsif dengan HTML, CSS, dan JavaScript.</p>
+          </div>
+          <div class="dyraj_hl-item">
+            <div class="dyraj_hl-icon">🗄️</div>
+            <h3>Basis Data</h3>
+            <p>Desain ERD dan query SQL untuk sistem informasi yang efisien.</p>
+          </div>
+          <div class="dyraj_hl-item">
+            <div class="dyraj_hl-icon">🤖</div>
+            <h3>Kecerdasan Buatan</h3>
+            <p>Eksplorasi metode pencarian dan algoritma dalam AI.</p>
+          </div>
+          <div class="dyraj_hl-item">
+            <div class="dyraj_hl-icon">📐</div>
+            <h3>Rekayasa Perangkat Lunak</h3>
+            <p>Analisis kebutuhan dan perancangan sistem perangkat lunak.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section>
+      <div class="dyraj_container">
+        <div class="dyraj_section-head">
+          <p class="dyraj_section-label">Featured Work</p>
+          <h2 class="dyraj_section-title">Projects Terpilih</h2>
+          <div class="dyraj_divider"></div>
+          <p class="dyraj_section-desc">Beberapa karya yang saya kerjakan selama perkuliahan dan eksplorasi mandiri.</p>
+        </div>
+
+        <div class="dyraj_feat-grid">
+          <div class="dyraj_feat-card">
+            <p class="dyraj_feat-num">01</p>
+            <h3>Website Universitas Perjuangan</h3>
+            <p>Website company profile Universitas Perjuangan Tasikmalaya dengan 7+ halaman, desain responsif, dan navigasi lengkap.</p>
+            <div class="dyraj_feat-tags">
+              <span class="dyraj_tag">HTML</span>
+              <span class="dyraj_tag">CSS</span>
+              <span class="dyraj_tag">JavaScript</span>
+            </div>
+            <a href="projects.html" class="dyraj_btn dyraj_btn-outline">Lihat Detail →</a>
+          </div>
+          <div class="dyraj_feat-card">
+            <p class="dyraj_feat-num">02</p>
+            <h3>Sistem Basis Data Peminjaman Lab</h3>
+            <p>Desain ERD dan implementasi SQL untuk sistem peminjaman alat laboratorium kampus.</p>
+            <div class="dyraj_feat-tags">
+              <span class="dyraj_tag">MySQL</span>
+              <span class="dyraj_tag">ERD</span>
+              <span class="dyraj_tag">SQL</span>
+            </div>
+            <a href="projects.html" class="dyraj_btn dyraj_btn-outline">Lihat Detail →</a>
+          </div>
+          <div class="dyraj_feat-card">
+            <p class="dyraj_feat-num">03</p>
+            <h3>Aplikasi Peminjaman & Pertukaran Catatan</h3>
+            <p>Analisis kebutuhan dan perancangan aplikasi berbagi materi kuliah antar mahasiswa.</p>
+            <div class="dyraj_feat-tags">
+              <span class="dyraj_tag">RPL</span>
+              <span class="dyraj_tag">Analisis</span>
+              <span class="dyraj_tag">Desain Sistem</span>
+            </div>
+            <a href="projects.html" class="dyraj_btn dyraj_btn-outline">Lihat Detail →</a>
+          </div>
+          <div class="dyraj_feat-card">
+            <p class="dyraj_feat-num">04</p>
+            <h3>Metode Pencarian AI</h3>
+            <p>Penelitian dan presentasi metode pencarian dalam Kecerdasan Buatan — BFS, DFS, A* dan lainnya.</p>
+            <div class="dyraj_feat-tags">
+              <span class="dyraj_tag">Kecerdasan Buatan</span>
+              <span class="dyraj_tag">Algoritma</span>
+            </div>
+            <a href="projects.html" class="dyraj_btn dyraj_btn-outline">Lihat Detail →</a>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="dyraj_cta-strip">
+          <h2>Siap Berkolaborasi?</h2>
+          <p>Saya terbuka untuk project, diskusi teknologi, maupun kesempatan kerja sama.</p>
+          <a href="contact.html" class="dyraj_btn dyraj_btn-primary">Mulai Percakapan</a>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.dyraj_page -->
+
+  <script src="components.js"></script>
+</body>
+</html>

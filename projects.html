@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Dyraj Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .dyraj_proj-hero { padding: 5rem 0 3rem; }
+
+    .dyraj_proj-filter {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+
+    .dyraj_proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .dyraj_proj-card {
+      background: var(--dyraj_surface);
+      border: 1px solid var(--dyraj_border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color var(--dyraj_trans), transform var(--dyraj_trans);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dyraj_proj-card:hover {
+      border-color: var(--dyraj_accent);
+      transform: translateY(-3px);
+    }
+
+    .dyraj_proj-banner {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      border-bottom: 1px solid var(--dyraj_border);
+    }
+
+    .dyraj_proj-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+
+    .dyraj_proj-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .dyraj_proj-year { font-size: 0.75rem; color: var(--dyraj_muted); }
+    .dyraj_proj-status {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .dyraj_status-done { background: rgba(34,197,94,0.15); color: #22c55e; }
+    .dyraj_status-wip  { background: rgba(234,179,8,0.15); color: #eab308; }
+
+    .dyraj_proj-body h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .dyraj_proj-body p  { font-size: 0.85rem; color: var(--dyraj_muted); flex: 1; line-height: 1.65; }
+
+    .dyraj_proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
+
+    .dyraj_proj-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    /* Featured project (full-width) */
+    .dyraj_proj-featured {
+      background: var(--dyraj_surface);
+      border: 1px solid var(--dyraj_border);
+      border-radius: 10px;
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dyraj_proj-featured::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(56,189,248,0.04), transparent 60%);
+      pointer-events: none;
+    }
+
+    .dyraj_proj-featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.75rem;
+      border: 1px solid rgba(56,189,248,0.3);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: var(--dyraj_accent);
+      margin-bottom: 1rem;
+    }
+
+    .dyraj_proj-featured h2 { font-size: 1.6rem; margin-bottom: 0.75rem; }
+    .dyraj_proj-featured p  { color: var(--dyraj_muted); font-size: 0.9rem; line-height: 1.7; }
+
+    .dyraj_feat-visual {
+      background: linear-gradient(135deg, rgba(56,189,248,0.1), rgba(129,140,248,0.1));
+      border: 1px solid var(--dyraj_border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      aspect-ratio: 4/3;
+    }
+
+    @media (max-width: 768px) {
+      .dyraj_proj-featured { grid-template-columns: 1fr; }
+      .dyraj_feat-visual { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dyraj_page">
+    <section class="dyraj_proj-hero">
+      <div class="dyraj_container">
+        <p class="dyraj_section-label">Karya</p>
+        <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);">Projects &amp; Karya</h1>
+        <div class="dyraj_divider"></div>
+        <p class="dyraj_section-desc">Kumpulan project yang saya kerjakan — mulai dari tugas perkuliahan hingga eksplorasi pribadi.</p>
+
+        <!-- Featured -->
+        <div class="dyraj_proj-featured" style="margin-top:3rem;">
+          <div>
+            <div class="dyraj_proj-featured-badge">★ Project Utama</div>
+            <h2>Website Portfolio Pribadi</h2>
+            <p>Website multi-halaman yang menampilkan perjalanan belajar dan karya-karya saya. Dibuat murni dengan HTML, CSS, dan JavaScript — tanpa framework, tanpa template jadi. Menerapkan desain responsif yang mendukung mobile, animasi ringan, dan struktur kode yang rapi.</p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:1.25rem 0;">
+              <span class="dyraj_tag">HTML5</span>
+              <span class="dyraj_tag">CSS3</span>
+              <span class="dyraj_tag">JavaScript</span>
+              <span class="dyraj_tag">Responsive</span>
+            </div>
+            <div style="display:flex;gap:0.6rem;">
+              <a href="https://github.com/2503010096-sys" class="dyraj_btn dyraj_btn-primary">Live Demo</a>
+              <a href="#" class="dyraj_btn dyraj_btn-outline">Source Code</a>
+            </div>
+          </div>
+          <div class="dyraj_feat-visual">🖥️</div>
+        </div>
+
+        <!-- Filter -->
+        <div class="dyraj_proj-filter">
+          <button class="dyraj_tab dyraj_tab-active" data-cat="all">Semua</button>
+          <button class="dyraj_tab" data-cat="web">Web</button>
+          <button class="dyraj_tab" data-cat="database">Database</button>
+          <button class="dyraj_tab" data-cat="ai">AI</button>
+          <button class="dyraj_tab" data-cat="rpl">RPL</button>
+        </div>
+
+        <div class="dyraj_proj-grid" id="dyraj_projGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="components.js"></script>
+  <script>
+    const dyraj_projects = [
+      {
+        emoji: '🏫',
+        title: 'Website UNPER (Company Profile)',
+        year: '2025',
+        status: 'done',
+        statusLabel: 'Selesai',
+        desc: 'Website company profile Universitas Perjuangan dengan 7 halaman (Home, Profil, Akademik, Fasilitas, Berita, Galeri, Kontak). Responsif dan menerapkan CSS custom.',
+        tags: ['HTML', 'CSS', 'JavaScript'],
+        cat: 'web'
+      },
+      {
+        emoji: '🗄️',
+        title: 'DB Peminjaman Lab (UTS 3)',
+        year: '2025',
+        status: 'done',
+        statusLabel: 'Selesai',
+        desc: 'Desain dan implementasi basis data peminjaman alat laboratorium kampus. Mencakup schema CREATE, data INSERT, dan query DML kompleks.',
+        tags: ['MySQL', 'SQL', 'ERD'],
+        cat: 'database'
+      },
+      {
+        emoji: '📱',
+        title: 'Aplikasi Peminjaman & Pertukaran Catatan',
+        year: '2025',
+        status: 'wip',
+        statusLabel: 'Dalam Proses',
+        desc: 'Analisis kebutuhan dan perancangan aplikasi mobile untuk berbagi catatan dan materi kuliah antar mahasiswa Universitas Perjuangan.',
+        tags: ['RPL', 'Analisis Kebutuhan', 'Desain Sistem'],
+        cat: 'rpl'
+      },
+      {
+        emoji: '🤖',
+        title: 'Metode Pencarian AI',
+        year: '2025',
+        status: 'done',
+        statusLabel: 'Selesai',
+        desc: 'Mempelajari Metode Pencarian AI untuk Projek saya selanjutnya.',
+        tags: ['Kecerdasan Buatan', 'Algoritma', 'Presentasi'],
+        cat: 'ai'
+      },
+    ];
+
+    function dyraj_renderProjects(cat) {
+      const grid = document.getElementById('dyraj_projGrid');
+      const list = cat === 'all' ? dyraj_projects : dyraj_projects.filter(p => p.cat === cat);
+      grid.innerHTML = list.map(p => `
+        <div class="dyraj_proj-card">
+          <div class="dyraj_proj-banner" style="background:var(--dyraj_surface2)">${p.emoji}</div>
+          <div class="dyraj_proj-body">
+            <div class="dyraj_proj-meta">
+              <span class="dyraj_proj-year">${p.year}</span>
+              <span class="dyraj_proj-status dyraj_status-${p.status === 'done' ? 'done' : 'wip'}">${p.statusLabel}</span>
+            </div>
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      dyraj_renderProjects('all');
+      document.querySelectorAll('.dyraj_proj-filter .dyraj_tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.dyraj_proj-filter .dyraj_tab').forEach(b => b.classList.remove('dyraj_tab-active'));
+          btn.classList.add('dyraj_tab-active');
+          dyraj_renderProjects(btn.dataset.cat);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

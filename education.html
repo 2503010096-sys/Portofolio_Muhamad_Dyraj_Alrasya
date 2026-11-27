@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Education — Dyraj Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .dyraj_edu-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .dyraj_big-tl-item {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .dyraj_big-tl-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 20px;
+      flex-shrink: 0;
+    }
+
+    .dyraj_big-tl-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--dyraj_accent);
+      background: var(--dyraj_bg);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .dyraj_big-tl-dot.dyraj_active {
+      background: var(--dyraj_accent);
+      box-shadow: 0 0 0 4px rgba(56,189,248,0.2);
+    }
+
+    .dyraj_big-tl-line {
+      width: 1px;
+      flex: 1;
+      background: var(--dyraj_border);
+      margin-top: 4px;
+    }
+
+    .dyraj_big-tl-body {
+      background: var(--dyraj_surface);
+      border: 1px solid var(--dyraj_border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      flex: 1;
+      transition: border-color var(--dyraj_trans);
+    }
+
+    .dyraj_big-tl-body:hover { border-color: var(--dyraj_accent); }
+
+    .dyraj_edu-period {
+      font-size: 0.75rem;
+      color: var(--dyraj_accent);
+      font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dyraj_edu-period-badge {
+      background: rgba(56,189,248,0.1);
+      border: 1px solid rgba(56,189,248,0.2);
+      border-radius: 999px;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.7rem;
+    }
+
+    .dyraj_big-tl-body h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+    .dyraj_big-tl-body .dyraj_edu-inst { font-size: 0.85rem; color: var(--dyraj_muted); margin-bottom: 1rem; }
+    .dyraj_big-tl-body p  { font-size: 0.875rem; color: var(--dyraj_muted); line-height: 1.7; }
+
+    .dyraj_course-list {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .dyraj_achievement-panel h3 {
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .dyraj_ach-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .dyraj_ach-item {
+      background: var(--dyraj_surface);
+      border: 1px solid var(--dyraj_border);
+      border-radius: var(--dyraj_radius);
+      padding: 1rem 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .dyraj_ach-icon { font-size: 1.5rem; }
+    .dyraj_ach-item h4 { font-size: 0.9rem; margin-bottom: 0.2rem; }
+    .dyraj_ach-item p  { font-size: 0.78rem; color: var(--dyraj_muted); }
+
+    /* Subjects grid */
+    .dyraj_subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .dyraj_subject-card {
+      background: var(--dyraj_surface);
+      border: 1px solid var(--dyraj_border);
+      border-radius: var(--dyraj_radius);
+      padding: 1.25rem;
+      transition: border-color var(--dyraj_trans);
+    }
+
+    .dyraj_subject-card:hover { border-color: var(--dyraj_accent); }
+
+    .dyraj_subject-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+    .dyraj_subject-card h4 { font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .dyraj_subject-card p  { font-size: 0.78rem; color: var(--dyraj_muted); }
+
+    @media (max-width: 900px) {
+      .dyraj_edu-layout { grid-template-columns: 1fr; }
+      .dyraj_subjects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dyraj_page">
+    <section>
+      <div class="dyraj_container">
+        <p class="dyraj_section-label">Pendidikan</p>
+        <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:0.5rem;">Education &amp; Riwayat</h1>
+        <div class="dyraj_divider"></div>
+        <p class="dyraj_section-desc" style="margin-bottom:3.5rem;">Perjalanan pendidikan formal dan mata kuliah yang saya tekuni.</p>
+
+        <div class="dyraj_edu-layout">
+          <!-- Timeline -->
+          <div class="dyraj_big-tl">
+
+            <div class="dyraj_big-tl-item">
+              <div class="dyraj_big-tl-left">
+                <div class="dyraj_big-tl-dot dyraj_active"></div>
+                <div class="dyraj_big-tl-line"></div>
+              </div>
+              <div class="dyraj_big-tl-body">
+                <div class="dyraj_edu-period">
+                  2025 — Sekarang
+                  <span class="dyraj_edu-period-badge">🟢 Aktif</span>
+                </div>
+                <h3>S1 Teknik Informatika</h3>
+                <p class="dyraj_edu-inst">Universitas Perjuangan · Tasikmalaya, Jawa Barat</p>
+                <p>Menempuh program sarjana Teknik Informatika dengan fokus pada pengembangan perangkat lunak, basis data, kecerdasan buatan, dan sistem informasi. NIM: 2503010096 — Angkatan 2025.</p>
+                <div class="dyraj_course-list">
+                  <span class="dyraj_tag">Pemrograman Web</span>
+                  <span class="dyraj_tag">Basis Data</span>
+                  <span class="dyraj_tag">Kecerdasan Buatan</span>
+                  <span class="dyraj_tag">RPL</span>
+                  <span class="dyraj_tag">Algoritma</span>
+                  <span class="dyraj_tag">MultiMedia</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dyraj_big-tl-item">
+              <div class="dyraj_big-tl-left">
+                <div class="dyraj_big-tl-dot"></div>
+                <div class="dyraj_big-tl-line"></div>
+              </div>
+              <div class="dyraj_big-tl-body">
+                <div class="dyraj_edu-period">2022 — 2025</div>
+                <h3>Sekolah Menengah Atas</h3>
+                <p class="dyraj_edu-inst">SMA 9 — Tasikmalaya</p>
+                <p>Menyelesaikan jenjang SMA dan mulai mengenal dunia komputer dan teknologi secara lebih serius.</p>
+              </div>
+            </div>
+
+           <div class="dyraj_big-tl-item">
+              <div class="dyraj_big-tl-left">
+                <div class="dyraj_big-tl-dot"></div>
+                <div class="dyraj_big-tl-line"></div>
+              </div>
+              <div class="dyraj_big-tl-body">
+                <div class="dyraj_edu-period">2019 — 2022</div>
+                <h3>Sekolah Menengah Pertama</h3>
+                <p class="dyraj_edu-inst">SMP 5 — Tasikmalaya</p>
+                <p>Menumbuhkan kebiasaan belajar mandiri dan mulai tertarik pada logika dan pemecahan masalah.</p>
+              </div>
+            </div>
+            <div class="dyraj_big-tl-item" style="margin-bottom:0;">
+              <div class="dyraj_big-tl-left">
+                <div class="dyraj_big-tl-dot"></div>
+              </div>
+              <div class="dyraj_big-tl-body">
+                <div class="dyraj_edu-period">2013 — 2019</div>
+                <h3>Sekolah Dasar</h3>
+                <p class="dyraj_edu-inst">SD Perumnas Cisalak — Tasikmalaya</p>
+                <p>Mengenal lingkungan sekolah, mempelajari pengetahuan dasar dan menemukan cita-cita masa depan.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="dyraj_achievement-panel">
+            <p class="dyraj_section-label">Capaian</p>
+            <h3>Highlights Akademik</h3>
+            <div class="dyraj_ach-list">
+              <div class="dyraj_ach-item">
+                <span class="dyraj_ach-icon">🌐</span>
+                <div>
+                  <h4>Website Portofolio</h4>
+                  <p>Website portfolio 7 halaman dengan HTML, CSS, dan JavaScript responsif.</p>
+                </div>
+              </div>
+              <div class="dyraj_ach-item">
+                <span class="dyraj_ach-icon">🗄️</span>
+                <div>
+                  <h4>Basis Data</h4>
+                  <p>Desain dan implementasi db_peminjaman_lab — DDL, INSERT, DML.</p>
+                </div>
+              </div>
+              <div class="dyraj_ach-item">
+                <span class="dyraj_ach-icon">🤖</span>
+                <div>
+                  <h4>Sistem Rumah Sakit Digital</h4>
+                  <p>Merancang sistem rumah sakit digital menggunakan C++</p>
+                </div>
+              </div>
+              <div class="dyraj_ach-item">
+                <span class="dyraj_ach-icon">🂱</span>
+                <div>
+                  <h4>Juara 1 O2SN BRIDGE Saat SD</h4>
+                  <p>Memenangkan O2SN tingkat kota dalam olahraga kartu saat masih SD</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section style="background:var(--dyraj_surface);border-top:1px solid var(--dyraj_border);">
+      <div class="dyraj_container">
+        <div class="dyraj_section-head">
+          <p class="dyraj_section-label">Kurikulum</p>
+          <h2 class="dyraj_section-title">Mata Kuliah yang Ditempuh</h2>
+          <div class="dyraj_divider"></div>
+        </div>
+        <div class="dyraj_subjects-grid">
+          <div class="dyraj_subject-card">
+            <div class="dyraj_subject-icon">🌐</div>
+            <h4>Pemrograman Internet</h4>
+            <p>HTML, CSS, JavaScript — membangun website dari dasar hingga responsif.</p>
+          </div>
+          <div class="dyraj_subject-card">
+            <div class="dyraj_subject-icon">🗄️</div>
+            <h4>Basis Data</h4>
+            <p>Desain ERD, SQL DDL/DML, normalisasi, dan manajemen database MySQL.</p>
+          </div>
+          <div class="dyraj_subject-card">
+            <div class="dyraj_subject-icon">🤖</div>
+            <h4>Kecerdasan Buatan</h4>
+            <p>Metode pencarian, representasi pengetahuan, dan dasar-dasar AI.</p>
+          </div>
+          <div class="dyraj_subject-card">
+            <div class="dyraj_subject-icon">🛠️</div>
+            <h4>Rekayasa Perangkat Lunak</h4>
+            <p>Analisis kebutuhan, desain sistem, dan model pengembangan perangkat lunak.</p>
+          </div>
+          <div class="dyraj_subject-card">
+            <div class="dyraj_subject-icon">🐧</div>
+            <h4>Sistem Operasi</h4>
+            <p>Proses, penjadwalan CPU, manajemen memori, dan keamanan sistem.</p>
+          </div>
+          <div class="dyraj_subject-card">
+            <div class="dyraj_subject-icon">📐</div>
+            <h4>Matematika Diskrit</h4>
+            <p>Himpunan, relasi, fungsi, logika proposional, dan kombinatorik.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="components.js"></script>
+</body>
+</html>
